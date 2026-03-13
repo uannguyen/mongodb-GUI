@@ -55,7 +55,7 @@ function parseShellQuery(inputStr, colName) {
       getCollection,
       // Support direct property access e.g., db.configs.find() if needed, though getCollection is safer
     };
-    db[colName] = getCollection(colName);
+    db['${colName}'] = getCollection('${colName}');
 
     try {
       // Evaluate the user input string

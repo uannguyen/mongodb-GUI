@@ -85,9 +85,9 @@ export default function DocumentList({ db, col, onRefresh, addToast }) {
   // Initialize filter input only once
   useEffect(() => {
     if (filterInputRef.current && !filterInputRef.current.value) {
-      filterInputRef.current.value = queryOpts.query === '{}' ? '' : queryOpts.query;
+      filterInputRef.current.value = `db.${col}.find({})`;
     }
-  }, [queryOpts.query]);
+  }, [col]);
 
   const loadDocuments = useCallback(async (page = 1) => {
     setLoading(true);
